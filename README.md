@@ -16,13 +16,13 @@
 * This repository contains the **offline version** of MatriSpace for local use with user-uploaded data (no dataset size restrictions). See [Installation](#installation) instructions below.
 * The [`analyses/`](analyses/) folder contains the manuscript case studies, UCell score benchmark, and SHG–CosMx collagen validation.
 * Large inputs for the UCell and SHG–CosMx analyses are available from [Zenodo (doi:10.5281/zenodo.22231956)](https://doi.org/10.5281/zenodo.22231956).
-* If you use MatriSpace in your publications, please cite our preprint: **doi** [10.64898/2026.04.26.720198](https://doi.org/10.64898/2026.04.26.720198)
+* If you use MatriSpace in your publications, please cite our paper: **doi** [10.1242/jcs.264998](https://doi.org/10.1242/jcs.264998)
 
 [![Badge](https://img.shields.io/badge/MatriSpace-Online-blue)](https://izzilab-matrispace.share.connect.posit.cloud/)
 [![Badge](https://img.shields.io/badge/Installation-info-green)](#installation)
 [![Badge](https://img.shields.io/badge/Case_study-script-orange)](analyses/breast-case-study/)
 [![Badge](https://img.shields.io/badge/Reproducibility_data-Zenodo-blue)](https://doi.org/10.5281/zenodo.22231956)
-[![Badge](https://img.shields.io/badge/Manuscript-bioRxiv-red)](https://doi.org/10.64898/2026.04.26.720198)
+[![Badge](https://img.shields.io/badge/Paper-Journal_of_Cell_Science-red)](https://doi.org/10.1242/jcs.264998)
 [![Badge](https://img.shields.io/badge/Release-v1.0-green)](https://github.com/Theayomideo/matrispace-app/releases/tag/v1.0)
 
 * Authors and maintainers: [Izzi Lab](https://www.oulu.fi/en/research-groups/izzi-group) and [Naba Lab for ECM Research](https://naba.lab.uic.edu/) (✉️ <matrisomeproject@gmail.com>)

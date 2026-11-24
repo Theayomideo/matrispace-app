@@ -83,9 +83,9 @@ page_fillable(
           style = "font-size: 0.85rem; font-style: italic; margin-bottom: 0.75rem;",
           "If you use MatriSpace in your publication, please cite our ",
           tags$a(
-            href = "https://www.biorxiv.org/content/10.64898/2026.04.26.720198v1",
+            href = "https://doi.org/10.1242/jcs.264998",
             target = "_blank",
-            "manuscript",
+            "paper",
             style = "color: var(--color-primary-accent); font-weight: 500; text-decoration: none;"
           )
         ),
