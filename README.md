@@ -101,3 +101,14 @@ matrispace.app::run_app()
 * [The Matrisome Project](https://sites.google.com/uic.edu/matrisome/home): an open-access resource sharing protocols, tools, and datasets to support ECM research.
 * [MatriCom](https://github.com/Izzilab/MatriCom) and [MatriComDB](https://github.com/Izzilab/MatriCom): a tool and curated database for inferring ECM communication systems from scRNA-seq data.
 * [Naba Lab for ECM Research](https://naba.lab.uic.edu/) ([@GitHub](https://github.com/Matrisome/)) and [Izzi Lab](https://www.oulu.fi/en/research-groups/izzi-group) ([@GitHub](https://github.com/izzilab))
+
+## License
+
+Copyright (c) 2026 MatriSpace authors.
+
+MatriSpace is licensed under the [GNU General Public License version 3](LICENSE).
+You may use, modify, and redistribute the software under the terms of this license.
+The software is provided without warranty.
+
+Third-party code retains its original copyright and license notices, including the
+ScType-derived functions licensed under GPL-3.0.
