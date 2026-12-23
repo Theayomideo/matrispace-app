@@ -1,4 +1,4 @@
-# MatriSpace: Identification and visualization of spatially-resolved ECM gene expression patterns in health and disease
+# MatriSpace: Identification and visualization of spatially resolved ECM gene expression patterns in health and disease
 
 [Ayomide Oshinjo](https://orcid.org/0000-0003-4303-0181) 1, [Daiqing Chen](https://orcid.org/0009-0003-5996-5181) 2, [Petar B. Petrov](https://orcid.org/0000-0001-5551-8032) 1,3, [Valerio Izzi](https://orcid.org/0000-0002-9960-4917) 1,3\*, [Alexandra Naba](https://orcid.org/0000-0002-4796-5614) 2,4\*
 
@@ -13,17 +13,18 @@
 
 * MatriSpace features an intuitive graphical user interface implemented in R Shiny.
 * The online version of MatriSpace, supporting both user uploads and a collection of 240 pre-processed datasets, is available and **ready-to-use** at https://izzilab-matrispace.share.connect.posit.cloud/
-* This repository contains the **offline version** of MatriSpace for local use with user-uploaded data (no dataset size restrictions). See [Installation](#installation) instructions below.
+* This repository contains the **offline version** of MatriSpace for local analysis of your own data. See [Installation](#installation) instructions below.
 * The [`analyses/`](analyses/) folder contains the manuscript case studies, UCell score benchmark, and SHG–CosMx collagen validation.
 * Large inputs for the UCell and SHG–CosMx analyses are available from [Zenodo (doi:10.5281/zenodo.22231956)](https://doi.org/10.5281/zenodo.22231956).
-* If you use MatriSpace in your publications, please cite our paper: **doi** [10.1242/jcs.264998](https://doi.org/10.1242/jcs.264998)
+* For scripted analyses, see the [MatriSpace R package](https://github.com/Izzilab/matrispace).
+* Please cite Oshinjo et al. (2026), [MatriSpace – identification and visualization of spatially resolved ECM gene expression patterns in health and disease](https://doi.org/10.1242/jcs.264998), *Journal of Cell Science* 139, jcs264998.
 
 [![Badge](https://img.shields.io/badge/MatriSpace-Online-blue)](https://izzilab-matrispace.share.connect.posit.cloud/)
 [![Badge](https://img.shields.io/badge/Installation-info-green)](#installation)
 [![Badge](https://img.shields.io/badge/Case_study-script-orange)](analyses/breast-case-study/)
 [![Badge](https://img.shields.io/badge/Reproducibility_data-Zenodo-blue)](https://doi.org/10.5281/zenodo.22231956)
 [![Badge](https://img.shields.io/badge/Paper-Journal_of_Cell_Science-red)](https://doi.org/10.1242/jcs.264998)
-[![Badge](https://img.shields.io/badge/Release-v1.0-green)](https://github.com/Theayomideo/matrispace-app/releases/tag/v1.0)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 * Authors and maintainers: [Izzi Lab](https://www.oulu.fi/en/research-groups/izzi-group) and [Naba Lab for ECM Research](https://naba.lab.uic.edu/) (✉️ <matrisomeproject@gmail.com>)
 * This work was supported by the following grants (green: Naba Lab; blue: Izzi Lab):
@@ -61,7 +62,7 @@ All analyses are stratified by a user-selected annotation variable (e.g., cell t
 
 Results are presented as spatial distribution maps and hotspot maps, each accompanied by spatial autocorrelation statistics.
 
-**ECM niche classification.** Each spot is classified into Interstitial or Basement membrane ECM niches. Niche assignments and per-spot niche scores are visualized on an interactive spatial viewer.
+**ECM niche classification.** The app assigns each spot to the interstitial ECM or basement membrane niche with the higher ScType score. Spots with no positive score remain unassigned. The spatial viewer shows these labels and the continuous UCell scores for both signatures.
 
 **Spatial co-expression of matrisome pairs.** Unique heterotypic pairs from [MatriComDB](https://github.com/Izzilab/MatriCom), in which at least one member is a matrisome gene, are evaluated across adjacent spots and summarized within ECM niches. Results are visualized as interactive heatmaps and volcano plots.
 
@@ -73,28 +74,35 @@ All results are exportable as plots and tables, and processed Seurat objects can
 
 ## Installation
 
-MatriSpace is distributed as a Docker image and an R package. The offline version supports user-uploaded data only; the pre-processed dataset collection is available exclusively through the [online version](https://izzilab-matrispace.share.connect.posit.cloud/).
+Choose Docker or install the Shiny app from R. Both run locally and accept `.rds` files. The app sets a request limit of 15,000 MiB. Available memory can limit the size of the dataset you can process. The preloaded datasets are available only in the [online app](https://izzilab-matrispace.share.connect.posit.cloud/).
 
-### Docker (recommended)
+### Docker
 
 Requires [Docker Desktop](https://docs.docker.com/get-started/get-docker/) to be installed and running.
 
 ```bash
 docker pull ghcr.io/theayomideo/matrispace-app:main
-docker run -p 3838:3838 ghcr.io/theayomideo/matrispace-app:main
+docker run --rm -p 127.0.0.1:3838:3838 ghcr.io/theayomideo/matrispace-app:main
 ```
 
-Once the container is running, open http://localhost:3838 in your browser.
+Open http://localhost:3838 in your browser. The image is published separately from the source code. To run a particular checkout, build from the repository root instead.
 
-### R Package
+```bash
+docker build -t matrispace-app:local .
+docker run --rm -p 127.0.0.1:3838:3838 matrispace-app:local
+```
 
-Requires [R](https://cran.r-project.org/) (>= 4.3.3).
+### Run the app from R
+
+The Docker image uses [R](https://cran.r-project.org/) 4.3.3. To install the offline app in your own R environment, run the following commands.
 
 ```r
 install.packages("pak")
 pak::pkg_install("Theayomideo/matrispace-app")
-matrispace.app::run_app()
+matrispace.app::run_app(port = 3838)
 ```
+
+Open http://localhost:3838 in your browser. Interrupt the command in R to stop the app.
 
 ## See Also
 
