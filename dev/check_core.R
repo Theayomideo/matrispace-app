@@ -13,10 +13,10 @@ if (file.exists('helpers.R')) {
   ref <- app$initialize_reference_data()
   pairs <- ref$matrisome_pairs
 }
-stopifnot(length(ref$mobj)==1027, nrow(pairs)==16876,
+stopifnot(length(ref$mobj)==1027, nrow(pairs)==16880,
           !any(pairs$Gene1==pairs$Gene2),
           !anyDuplicated(paste(pairs$Gene1,pairs$Gene2)),
-          length(intersect(unique(c(pairs$Gene1,pairs$Gene2)),ref$mobj))==929,
+          length(intersect(unique(c(pairs$Gene1,pairs$Gene2)),ref$mobj))==930,
           !any(c('F8','USH2A') %in% unlist(ref$matrisome_feature_signatures[1:6])),
           all(c('F8','USH2A') %in% ref$matrisome_feature_signatures$perivascular),
           'F8' %in% ref$matrisome_feature_signatures$hemostasis,
