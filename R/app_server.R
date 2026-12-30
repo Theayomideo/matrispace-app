@@ -283,23 +283,19 @@ app_server <- function(input, output, session) {
       updateRadioButtons(session, "sel2", selected = character(0))
       shinyjs::runjs("$('.feature-card').removeClass('selected');")
 
-      # Reject uploads >2 GB on disk: a deserialized Seurat is ~2-4x its file
-      # size and the worker silently OOMs during readRDS with no log traceback.
+      # Warn on uploads >2 GB on disk: a deserialized Seurat is ~2-4x its file
+      # size, so loading may exceed the available memory.
       upload_size_bytes <- tryCatch(file.size(input$seurat_file$datapath),
                                     error = function(e) NA_real_)
-      max_upload_bytes <- 2 * 1024^3
-      if (!is.na(upload_size_bytes) && upload_size_bytes > max_upload_bytes) {
+      if (!is.na(upload_size_bytes) && upload_size_bytes > 2 * 1024^3) {
           showNotification(
             sprintf(paste(
-              "Uploaded file is %.2f GB; this exceeds the safe load size",
-              "(%.2f GB) for the current server tier. Please subset the",
-              "object locally or contact the maintainers for a larger tier."),
-              upload_size_bytes / 1024^3,
-              max_upload_bytes  / 1024^3
+              "Uploaded file is %.2f GB. Loading may need several times this",
+              "amount of memory."),
+              upload_size_bytes / 1024^3
             ),
-            type = "error", duration = 15
+            type = "warning", duration = 15
           )
-          return()
       }
 
       # Read the uploaded file
